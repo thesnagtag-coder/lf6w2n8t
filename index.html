@@ -16,7 +16,10 @@
 <script>(function(){try{if(localStorage.getItem('ll_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();
 function llToggleTheme(){var d=document.documentElement,dark=d.getAttribute('data-theme')!=='dark';if(dark){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}try{localStorage.setItem('ll_theme',dark?'dark':'light')}catch(e){}llThemeLabels()}
 function llThemeLabels(){var dark=document.documentElement.getAttribute('data-theme')==='dark';document.querySelectorAll('.ll-theme-txt').forEach(function(e){e.textContent=dark?'Light':'Dark'});document.querySelectorAll('.ll-theme-ico').forEach(function(e){e.innerHTML=dark?'&#9728;&#65039;':'&#127769;'});var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',dark?'#0D1716':'#FFFFFF')}
-document.addEventListener('DOMContentLoaded',llThemeLabels);</script>
+document.addEventListener('DOMContentLoaded',llThemeLabels);
+function llOpenSection(n){enterApp();if(n&&n!=='dashboard'){showModule(n)}}
+function llDedupeAdd(){document.querySelectorAll('.module-view:not(.hidden)').forEach(function(v){var acts=[].slice.call(v.querySelectorAll('.empty-state .btn')).map(function(e){return e.getAttribute('onclick')});v.querySelectorAll('.module-header .btn').forEach(function(b){var a=b.getAttribute('onclick');b.style.display=(a&&acts.indexOf(a)>-1)?'none':''})})}
+document.addEventListener('DOMContentLoaded',function(){if(typeof showModule==='function'){var sm=showModule;window.showModule=showModule=function(){var r=sm.apply(this,arguments);llDedupeAdd();return r}}var sh=document.getElementById('app-shell');if(!sh||!window.MutationObserver)return;var q=false;new MutationObserver(function(){if(q)return;q=true;setTimeout(function(){q=false;llDedupeAdd()},0)}).observe(sh,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})});</script>
 
 <style>
 /* ============================================================
@@ -1900,7 +1903,10 @@ svg.ink path{vector-effect:non-scaling-stroke}
 .ll-inside{background:var(--white);border:1px solid var(--navy-100);border-radius:16px;padding:18px 18px 20px;box-shadow:var(--shadow-sm);text-align:left}
 .ll-inside-label{margin:0 0 12px 4px}
 .ll-inside-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.ll-inside-grid div{background:var(--navy-50);border:1px solid var(--navy-100);border-radius:9px;padding:9px 12px;font-size:.8rem;color:var(--navy-900)}
+.ll-inside-grid button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:var(--navy-50);border:1px solid var(--navy-100);border-radius:9px;padding:10px 12px;font-size:.82rem;font-weight:600;color:var(--navy-900);cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.ll-inside-grid button span{margin-left:auto;color:var(--gold-600);font-size:1.1rem;line-height:1}
+.ll-inside-grid button:hover{background:var(--white);border-color:var(--gold-500);transform:translateY(-1px)}
+.ll-inside-grid button:focus-visible{outline:3px solid var(--gold-300);outline-offset:2px}
 
 /* header */
 .app-header{background:var(--white);border-bottom:1px solid var(--navy-100);box-shadow:0 1px 2px rgba(11,46,43,.04),0 6px 18px rgba(11,46,43,.05)}
@@ -1969,7 +1975,7 @@ svg.ink path{vector-effect:non-scaling-stroke}
 /* light / dark switch */
 .ll-welcome{padding-top:64px}
 .btn-header-action span.ll-theme-ico{display:inline!important}
-.ll-theme-float{position:fixed;top:12px;right:12px;z-index:50;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--white);border:1px solid var(--navy-100);color:var(--navy-800);font-size:.8rem;font-weight:600;box-shadow:var(--shadow-sm)}
+.ll-theme-float{position:absolute;top:12px;right:12px;z-index:50;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--white);border:1px solid var(--navy-100);color:var(--navy-800);font-size:.8rem;font-weight:600;box-shadow:var(--shadow-sm)}
 #page-landing:not(.active) ~ .ll-theme-float{display:none}
 html[data-theme="dark"]{
   color-scheme:dark;
@@ -3416,13 +3422,21 @@ window.addEventListener('load', () => openManSec('s1'));
         <li><svg class="ink" viewBox="0 0 18 16" aria-hidden="true"><path d="M2 9 L7 14 L16 2"/></svg>Works on phone, tablet and computer</li>
       </ul>
       <div class="ll-inside">
-        <span class="pen-note ll-inside-label">What's inside your Vault</span>
+        <span class="pen-note ll-inside-label">What's inside your Vault: tap one to jump in</span>
         <div class="ll-inside-grid">
-          <div>&#128106; Personal Profiles</div><div>&#128194; Document Vault</div><div>&#128187; Digital Life Vault</div>
-          <div>&#127974; Banking</div><div>&#128737;&#65039; Insurance</div><div>&#128200; Investments</div>
-          <div>&#128273; Passwords</div><div>&#8383; Crypto</div><div>&#127968; Property</div>
-          <div>&#128680; Emergency Plan</div><div>&#128330;&#65039; Final Wishes</div><div>&#9993;&#65039; Legacy Letters</div>
-          <div>+ 6 more modules</div>
+          <button type="button" onclick="llOpenSection('profiles')">&#128106; Personal Profiles<span aria-hidden="true">&#8250;</span></button>
+          <button type="button" onclick="llOpenSection('documents')">&#128194; Document Vault<span aria-hidden="true">&#8250;</span></button>
+          <button type="button" onclick="llOpenSection('digital')">&#128187; Digital Life Vault<span aria-hidden="true">&#8250;</span></button>
+          <button type="button" onclick="llOpenSection('banking')">&#127974; Banking<span aria-hidden="true">&#8250;</span></button>
+          <button type="button" onclick="llOpenSection('insurance')">&#128737;&#65039; Insurance<span aria-hidden="true">&#8250;</span></button>
+          <button type="button" onclick="llOpenSection('investments')">&#128200; Investments<span aria-hidden="true">&#8250;</span></button>
+          <button type="button" onclick="llOpenSection('passwords')">&#128273; Passwords<span aria-hidden="true">&#8250;</span></button>
+          <button type="button" onclick="llOpenSection('crypto')">&#8383; Crypto<span aria-hidden="true">&#8250;</span></button>
+          <button type="button" onclick="llOpenSection('property')">&#127968; Property<span aria-hidden="true">&#8250;</span></button>
+          <button type="button" onclick="llOpenSection('emergency')">&#128680; Emergency Plan<span aria-hidden="true">&#8250;</span></button>
+          <button type="button" onclick="llOpenSection('wishes')">&#128330;&#65039; Final Wishes<span aria-hidden="true">&#8250;</span></button>
+          <button type="button" onclick="llOpenSection('letters')">&#9993;&#65039; Legacy Letters<span aria-hidden="true">&#8250;</span></button>
+          <button type="button" onclick="llOpenSection('dashboard')">&#10133; 6 more on the Dashboard<span aria-hidden="true">&#8250;</span></button>
         </div>
       </div>
       </div>
