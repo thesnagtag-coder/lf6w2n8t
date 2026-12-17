@@ -4152,7 +4152,7 @@ window.addEventListener('load', () => openManSec('s1'));
    ============================================================ */
 let STORE_KEY = 'llfam_v1';
 /* Family copy (2026-12-16): own save name, so the shop copy on the same site never shares data. One-time move from the old name. */
-try{var _o=localStorage.getItem('llcc_v1');if(_o&&!localStorage.getItem('llfam_v1')){localStorage.setItem('llfam_v1',_o);if(localStorage.getItem('llfam_v1')===_o){localStorage.setItem('llfam_moved',new Date().toISOString());localStorage.removeItem('llcc_v1');}}}catch(e){}
+try{var _o=localStorage.getItem('llcc_v1'),_om='';try{_om=((JSON.parse(_o)||{}).meta||{}).lastModified||'';}catch(e){}if(_o&&!localStorage.getItem('llfam_v1')&&_om&&_om<'2026-12-17'){localStorage.setItem('llfam_v1',_o);if(localStorage.getItem('llfam_v1')===_o){localStorage.setItem('llfam_moved',new Date().toISOString());localStorage.removeItem('llcc_v1');}}}catch(e){}
 /* Filled copy (2026-12-01): a copy opened on another device keeps its own data, never mixes with that person's own file */
 var LL_FILLED=null;
 try{var _fd=document.getElementById('filledData');if(_fd){LL_FILLED=JSON.parse(_fd.textContent);STORE_KEY='llcc_v1_copy_'+LL_FILLED.copyId;
